@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: sevetys_raw
+    database: WH_Analytics # Warehouse
+    schema: dbo
+    tables:
+      - name: bronze_transactions
+      - name: bronze_appointments
+      - name: bronze_surveys
+      - name: bronze_clinics
+      - name: bronze_vets
