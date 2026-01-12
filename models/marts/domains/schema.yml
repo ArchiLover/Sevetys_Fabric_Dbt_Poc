@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Table de faits contenant toutes les transactions commerciales."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: clinic_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_clinics')
+              field: clinic_id
+      - name: amount_ht
+        tests:
+          - not_null
+          # On a retiré le test dbt_utils ici
+
+  - name: fact_visits
+    columns:
+      - name: appointment_id
+        tests:
+          - unique
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Facturé', 'Annulé', 'Lapin']
+
+  - name: fact_satisfaction
+    columns:
+      - name: nps_score
+        tests:
+          - not_null
+          # On a retiré le test dbt_utils ici
